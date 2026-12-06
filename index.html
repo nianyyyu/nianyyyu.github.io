@@ -140,6 +140,27 @@
     line-height: 1.4;
   }
 
+  /* ---------- principles / quotes ---------- */
+  .quotes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 6px 16px 8px;
+  }
+
+  .quotes p {
+    margin: 0;
+    max-width: 660px;
+    padding-left: 14px;
+    border-left: 2px solid var(--border);
+    font-size: 15px;
+    line-height: 1.7;
+    color: #111111;
+    transition: border-color .2s ease;
+  }
+
+  .quotes p:hover { border-left-color: var(--accent); }
+
   /* ---------- footer ---------- */
   .site-footer {
     text-align: right;
@@ -222,6 +243,15 @@
       <div class="org">JD.com</div>
     </div>
 
+  </div>
+
+  <section class="section-header" id="principles">
+    <h2>Principles</h2>
+  </section>
+
+  <div class="quotes">
+    <p>Think independently. Tell right from wrong.</p>
+    <p>Know where AI's execution ends and your judgment begins.</p>
   </div>
 
   <div class="site-footer">
