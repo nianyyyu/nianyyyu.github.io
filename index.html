@@ -2,364 +2,315 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<title>nianyyyu</title>
+<meta name="author" content="nianyyyu">
+<meta name="description" content="nianyyyu — 人形机器人强化学习运动控制：感知驱动的行走、移动操作（loco-manipulation）与动作模仿。">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nianyyyu — Humanoid Locomotion & Reinforcement Learning</title>
-<meta name="description" content="nianyyyu — 专注人形机器人强化学习运动控制：感知驱动的行走、移动操作（loco-manipulation）与动作模仿。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f14'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffffff' stroke='%23e4e4e0'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Helvetica,Arial' text-anchor='middle' fill='%231772d0'%3EN%3C/text%3E%3C/svg%3E">
+
 <style>
   :root {
-    color-scheme: dark;
-    --bg: #0b0f14;
-    --fg: #e6edf3;
-    --muted: #8b949e;
-    --dim: #5b6572;
-    --accent: #22d3ee;
-    --line: #ffffff14;
-    --maxw: 820px;
+    --bg: #ffffff;
+    --bg-code: #f7f7f5;
+    --border: #e4e4e0;
+    --text: #000000;
+    --text-muted: #555555;
+    --accent: #1772d0;
+    --accent-hover: #f09228;
+    --font-sans: 'Lato', Helvetica, Arial, 'PingFang SC', 'Hiragino Sans GB',
+                 'Microsoft YaHei', sans-serif;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
 
   body {
+    margin: 0;
     background: var(--bg);
-    color: var(--fg);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
-                 "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-    line-height: 1.75;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(ellipse 70% 45% at 50% -10%, #22d3ee14, transparent 70%);
-    background-repeat: no-repeat;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  main {
-    max-width: var(--maxw);
-    margin: 0 auto;
-    padding: 96px 28px 80px;
-  }
-
-  /* ---------- header ---------- */
-  header { margin-bottom: 8px; }
-
-  h1 {
-    font-size: clamp(2rem, 5vw, 2.6rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
-    margin-bottom: 14px;
-  }
-
-  .tagline {
-    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    font-size: 0.86rem;
-    letter-spacing: 0.07em;
-    color: var(--accent);
-    margin-bottom: 18px;
-  }
-
-  .sub {
-    color: var(--muted);
-    font-size: 0.96rem;
-    max-width: 62ch;
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    margin-top: 26px;
-  }
-
-  .links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 0.88rem;
-    font-family: ui-monospace, Menlo, monospace;
-    padding-bottom: 2px;
-    border-bottom: 1px solid #22d3ee3d;
-    transition: color .2s ease, border-color .2s ease;
-  }
-
-  .links a:hover { color: var(--accent); border-color: var(--accent); }
-
-  /* ---------- sections ---------- */
-  section { margin-top: 72px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus { color: var(--accent-hover); }
 
   h2 {
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 0.76rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--dim);
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 30px;
-  }
-
-  section p { color: #b6c0cb; font-size: 0.95rem; }
-
-  /* ---------- research ---------- */
-  .topics { list-style: none; }
-
-  .topics li {
-    padding-left: 18px;
-    border-left: 2px solid #22d3ee30;
-    margin-bottom: 28px;
-    transition: border-color .25s ease;
-  }
-
-  .topics li:hover { border-left-color: var(--accent); }
-
-  .topics h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-    letter-spacing: 0.01em;
-  }
-
-  .topics h3 em {
-    font-style: normal;
-    color: var(--muted);
+    margin: 0;
     font-weight: 400;
-    font-size: 0.88rem;
-    margin-left: 8px;
+    font-size: 22px;
   }
 
-  .topics p { font-size: 0.92rem; color: var(--muted); }
-
-  /* ---------- experience ---------- */
-  .jobs { list-style: none; }
-
-  .jobs li {
-    display: grid;
-    grid-template-columns: 52px 1fr;
-    gap: 20px;
-    padding: 22px 0;
-    border-bottom: 1px solid var(--line);
+  .page {
+    width: 100%;
+    max-width: 816px;
+    margin: 0 auto;
+    padding: 8px;
   }
 
-  .jobs li:last-child { border-bottom: 0; }
+  /* ---------- bio ---------- */
+  .bio { display: flex; align-items: center; }
 
-  .tile {
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--accent);
-    background: linear-gradient(145deg, #22d3ee1f, #22d3ee08);
-    border: 1px solid #22d3ee2e;
-    flex-shrink: 0;
+  .bio-text { width: 100%; padding: 2.5%; }
+
+  .name {
+    padding-top: 20px;
+    margin: 0 0 10px;
+    font-weight: 400;
+    font-size: 32px;
+    text-align: center;
   }
 
-  .job-head {
+  .bio-text > p {
+    max-width: 660px;
+    margin: 0 auto 10px;
+  }
+
+  .bio-links {
+    text-align: center;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* ---------- section ---------- */
+  .section-header { padding: 16px; }
+
+  /* ---------- rows ---------- */
+  .papers {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
+    flex-direction: column;
     gap: 10px;
-    margin-bottom: 4px;
+    margin-top: 10px;
   }
 
-  .job-head h3 {
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
+  .paper {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: center;
   }
 
-  .focus {
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 0.76rem;
-    letter-spacing: 0.04em;
-    color: #22d3eecc;
+  .paper-media { padding: 16px; }
+
+  .paper-info { padding: 8px; }
+
+  .papertitle, .org {
+    font-size: inherit;
+    font-weight: 700;
   }
 
-  .jobs p { font-size: 0.92rem; color: var(--muted); }
+  .role { color: var(--text-muted); }
+
+  .when {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .paper-desc { margin: 14px 0 0; }
+
+  .paper-links { color: var(--text-muted); }
+
+  /* ---------- logo placeholder ---------- */
+  .logo-box {
+    width: 128px;
+    height: 128px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-code);
+    color: #a8a8a2;
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  /* ---------- research list ---------- */
+  .topics {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 4px 16px 8px;
+  }
+
+  .topic-name { font-weight: 700; }
+
+  .topic-name .cn {
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-left: 6px;
+  }
+
+  .topics .paper-desc { margin: 4px 0 0; }
 
   /* ---------- footer ---------- */
-  footer {
-    margin-top: 88px;
-    padding-top: 26px;
-    border-top: 1px solid var(--line);
-    font-family: ui-monospace, Menlo, monospace;
-    font-size: 0.76rem;
-    color: var(--dim);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: space-between;
+  .site-footer {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 18px;
+    padding: 0 16px 16px;
   }
 
-  footer a { color: var(--dim); text-decoration: none; }
-  footer a:hover { color: var(--accent); }
+  /* ---------- mobile ---------- */
+  @media (max-width: 640px) {
+    .page { padding: 0; }
 
-  /* ---------- motion ---------- */
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(14px); }
-    to   { opacity: 1; transform: none; }
-  }
+    .bio-text { width: 100%; padding: 8px 16px; }
 
-  main > * { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
-  main > *:nth-child(1) { animation-delay: 0s; }
-  main > *:nth-child(2) { animation-delay: .08s; }
-  main > *:nth-child(3) { animation-delay: .16s; }
-  main > *:nth-child(4) { animation-delay: .24s; }
-  main > *:nth-child(5) { animation-delay: .32s; }
+    .name { padding-top: 8px; font-size: 28px; }
 
-  @media (prefers-reduced-motion: reduce) {
-    main > * { animation: none; }
-    html { scroll-behavior: auto; }
-  }
+    .section-header { padding: 12px 16px; }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 560px) {
-    main { padding: 64px 20px 56px; }
-    section { margin-top: 56px; }
-    .jobs li {
-      grid-template-columns: 1fr;
-      gap: 14px;
-      padding: 20px 0;
-    }
-    .tile { width: 42px; height: 42px; border-radius: 10px; font-size: .95rem; }
+    .paper { grid-template-columns: 104px minmax(0, 1fr); }
+
+    .paper-media { padding: 12px 8px 12px 12px; }
+
+    .paper-info { padding: 10px 12px 10px 6px; }
+
+    .logo-box { width: 84px; height: 84px; font-size: 24px; border-radius: 8px; }
+
+    .topics { padding: 4px 16px 8px; }
+
+    .site-footer { padding: 0 16px 16px; }
   }
 </style>
 </head>
 
 <body>
-<main>
+<main class="page">
 
-  <header>
-    <h1>nianyyyu</h1>
-    <p class="tagline">HUMANOID LOCOMOTION · LOCO-MANIPULATION · REINFORCEMENT LEARNING</p>
-    <p class="sub">
-      专注人形机器人的强化学习运动控制 —— 从感知驱动的行走，到移动操作，再到从人类动作中学习。
-    </p>
-    <nav class="links">
-      <a href="mailto:nianyyyu@163.com">Email</a>
-      <a href="https://github.com/nianyyyu" target="_blank" rel="noopener">GitHub</a>
-      <!-- CV：把 PDF 放进仓库后，把下面 href 改成 ./cv.pdf -->
-      <a href="#">CV</a>
-    </nav>
+  <header class="bio">
+    <div class="bio-text">
+      <h1 class="name">nianyyyu</h1>
+
+      <p>
+        我关注人形机器人的强化学习运动控制。目前主要推进三条线：
+        <a href="#research">感知驱动的行走</a>（perceptive locomotion）、
+        <a href="#research">移动操作</a>（loco-manipulation），
+        以及从人类动作中学习的<a href="#research">动作模仿</a>（mimic）。
+        同时也在补强化学习的数学基础，试着把「为什么有效」讲清楚。
+      </p>
+
+      <p class="bio-links">
+        <a href="mailto:nianyyyu@163.com">Email</a> &nbsp;/&nbsp;
+        <a href="#" title="CV 待补充">CV</a> &nbsp;/&nbsp;
+        <a href="https://github.com/nianyyyu">GitHub</a>
+      </p>
+    </div>
   </header>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>
-      我关注的是如何用强化学习让人形机器人真正「会动」——在非结构化地形上稳定行走，
-      在移动中完成操作，并从人类动作中学习自然的全身技能。
-      目前主要推进三条线：感知驱动的运动控制、移动操作、以及动作模仿；
-      同时也在补强化学习的数学基础，尝试把「为什么有效」讲清楚。
-    </p>
-  </section>
-
-  <section id="research">
+  <section class="section-header" id="research">
     <h2>Research</h2>
-    <ul class="topics">
-
-      <li>
-        <h3>Perceptive Locomotion <em>感知驱动的运动控制</em></h3>
-        <p>
-          把视觉与地形信息注入运动策略，让足式与人形机器人在楼梯、碎石、草地等
-          非结构化地形上稳定行走，而不只是依赖本体感知的「盲走」。
-        </p>
-      </li>
-
-      <li>
-        <h3>Loco-Manipulation <em>移动操作</em></h3>
-        <p>
-          打破「先走过去、再动手」的两段式流程，让全身协调地边走边做：
-          在搬运、开门、取放等任务中，下肢与上肢共享同一个策略目标。
-        </p>
-      </li>
-
-      <li>
-        <h3>Motion Mimicry <em>动作模仿</em></h3>
-        <p>
-          从人类动作捕捉或视频中重定向（retarget）出机器人可执行的全身轨迹，
-          用强化学习跟踪，使机器人获得更自然、也更具表现力的技能。
-        </p>
-      </li>
-
-    </ul>
   </section>
 
-  <section id="experience">
+  <div class="topics">
+
+    <div class="topic">
+      <div class="topic-name">Perceptive Locomotion <span class="cn">感知驱动的运动控制</span></div>
+      <p class="paper-desc">
+        把视觉与地形信息注入运动策略，让足式与人形机器人在楼梯、碎石、草地等非结构化地形上稳定行走，
+        而不只是依赖本体感知的「盲走」。
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="topic-name">Loco-Manipulation <span class="cn">移动操作</span></div>
+      <p class="paper-desc">
+        打破「先走过去、再动手」的两段式流程，让全身协调地边走边做：
+        在搬运、开门、取放等任务中，下肢与上肢共享同一个策略目标。
+      </p>
+    </div>
+
+    <div class="topic">
+      <div class="topic-name">Motion Mimicry <span class="cn">动作模仿</span></div>
+      <p class="paper-desc">
+        从人类动作捕捉或视频中重定向（retarget）出机器人可执行的全身轨迹，用强化学习跟踪，
+        使机器人获得更自然、也更具表现力的技能。
+      </p>
+    </div>
+
+  </div>
+
+  <section class="section-header" id="experience">
     <h2>Experience</h2>
-    <ul class="jobs">
-
-      <li>
-        <div class="tile">深</div>
-        <div>
-          <!-- 时间：例如 <p class="when">2025.06 – 2025.09</p> -->
-          <div class="job-head">
-            <h3>深圳人工智能与机器人研究院</h3>
-            <span class="focus">视觉定位 · 机械臂规划抓取</span>
-          </div>
-          <p>
-            基于视觉完成目标定位，并做机械臂运动规划与抓取，
-            把「看见 → 定位 → 抓取」整条链路打通。
-          </p>
-        </div>
-      </li>
-
-      <li>
-        <div class="tile">米</div>
-        <div>
-          <!-- 时间： -->
-          <div class="job-head">
-            <h3>小米 · 人形机器人</h3>
-            <span class="focus">RL Locomotion · 运动学与动力学</span>
-          </div>
-          <p>
-            参与人形机器人强化学习 locomotion 训练，配合运动学与动力学建模，
-            让策略先在仿真里学稳，再迁移到真机上跑稳。
-          </p>
-        </div>
-      </li>
-
-      <li>
-        <div class="tile">T</div>
-        <div>
-          <!-- 时间： -->
-          <div class="job-head">
-            <h3>Tesla</h3>
-            <span class="focus">6D 位姿估计 · RL 抓取</span>
-          </div>
-          <p>
-            做 6D 物体位姿估计，并用强化学习训练抓取策略，
-            提升杂乱场景下 manipulation 的成功率。
-          </p>
-        </div>
-      </li>
-
-      <li>
-        <div class="tile">京</div>
-        <div>
-          <!-- 时间： -->
-          <div class="job-head">
-            <h3>京东 · 人形机器人</h3>
-            <span class="focus">运动控制</span>
-          </div>
-          <p>
-            参与人形机器人运动控制的实现与调优，围绕步态与平衡策略做工程落地。
-          </p>
-        </div>
-      </li>
-
-    </ul>
   </section>
 
-  <footer>
-    <span>© 2026 nianyyyu</span>
-    <span>
-      <a href="https://github.com/nianyyyu/nianyyyu.github.io" target="_blank" rel="noopener">source</a>
-      · built with plain HTML · hosted on GitHub Pages
-    </span>
-  </footer>
+  <div class="papers">
+
+    <article class="paper">
+      <div class="paper-media">
+        <div class="logo-box">深</div>
+      </div>
+      <div class="paper-info">
+        <div class="org">深圳人工智能与机器人研究院</div>
+        <div class="role">视觉定位 · 机械臂规划抓取</div>
+        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
+        <p class="paper-desc">
+          基于视觉完成目标定位，并做机械臂运动规划与抓取，把「看见 → 定位 → 抓取」整条链路打通。
+        </p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="paper-media">
+        <div class="logo-box">米</div>
+      </div>
+      <div class="paper-info">
+        <div class="org">小米 · 人形机器人</div>
+        <div class="role">RL Locomotion · 运动学与动力学</div>
+        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
+        <p class="paper-desc">
+          参与人形机器人强化学习 locomotion 训练，配合运动学与动力学建模，
+          让策略先在仿真里学稳，再迁移到真机上跑稳。
+        </p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="paper-media">
+        <div class="logo-box">T</div>
+      </div>
+      <div class="paper-info">
+        <div class="org">Tesla</div>
+        <div class="role">6D 位姿估计 · RL 抓取</div>
+        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
+        <p class="paper-desc">
+          做 6D 物体位姿估计，并用强化学习训练抓取策略，提升杂乱场景下 manipulation 的成功率。
+        </p>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="paper-media">
+        <div class="logo-box">京</div>
+      </div>
+      <div class="paper-info">
+        <div class="org">京东 · 人形机器人</div>
+        <div class="role">运动控制</div>
+        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
+        <p class="paper-desc">
+          参与人形机器人运动控制的实现与调优，围绕步态与平衡策略做工程落地。
+        </p>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="site-footer">
+    Last updated: December 2026 &nbsp;·&nbsp;
+    <a href="https://github.com/nianyyyu/nianyyyu.github.io">source</a>
+  </div>
 
 </main>
 </body>
