@@ -90,17 +90,17 @@
   .papers {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 4px;
+    margin-top: 6px;
   }
 
   .paper {
     display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
     align-items: center;
   }
 
-  .paper-media { padding: 16px; }
+  .paper-media { padding: 8px 16px; }
 
   .paper-info { padding: 8px; }
 
@@ -122,8 +122,8 @@
 
   /* ---------- logo placeholder ---------- */
   .logo-box {
-    width: 128px;
-    height: 128px;
+    width: 80px;
+    height: 80px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -131,7 +131,7 @@
     border-radius: 10px;
     background: var(--bg-code);
     color: #a8a8a2;
-    font-size: 34px;
+    font-size: 26px;
     line-height: 1;
   }
 
@@ -172,13 +172,13 @@
 
     .section-header { padding: 12px 16px; }
 
-    .paper { grid-template-columns: 104px minmax(0, 1fr); }
+    .paper { grid-template-columns: 86px minmax(0, 1fr); }
 
     .paper-media { padding: 12px 8px 12px 12px; }
 
     .paper-info { padding: 10px 12px 10px 6px; }
 
-    .logo-box { width: 84px; height: 84px; font-size: 24px; border-radius: 8px; }
+    .logo-box { width: 62px; height: 62px; font-size: 18px; border-radius: 8px; }
 
     .topics { padding: 4px 16px 8px; }
 
@@ -249,60 +249,23 @@
   <div class="papers">
 
     <article class="paper">
-      <div class="paper-media">
-        <div class="logo-box">深</div>
-      </div>
-      <div class="paper-info">
-        <div class="org">深圳人工智能与机器人研究院</div>
-        <div class="role">视觉定位 · 机械臂规划抓取</div>
-        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
-        <p class="paper-desc">
-          基于视觉完成目标定位，并做机械臂运动规划与抓取，把「看见 → 定位 → 抓取」整条链路打通。
-        </p>
-      </div>
+      <div class="paper-media"><div class="logo-box">深</div></div>
+      <div class="paper-info"><div class="org">深圳人工智能与机器人研究院</div></div>
     </article>
 
     <article class="paper">
-      <div class="paper-media">
-        <div class="logo-box">米</div>
-      </div>
-      <div class="paper-info">
-        <div class="org">小米 · 人形机器人</div>
-        <div class="role">RL Locomotion · 运动学与动力学</div>
-        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
-        <p class="paper-desc">
-          参与人形机器人强化学习 locomotion 训练，配合运动学与动力学建模，
-          让策略先在仿真里学稳，再迁移到真机上跑稳。
-        </p>
-      </div>
+      <div class="paper-media"><div class="logo-box">米</div></div>
+      <div class="paper-info"><div class="org">小米 · 人形机器人</div></div>
     </article>
 
     <article class="paper">
-      <div class="paper-media">
-        <div class="logo-box">T</div>
-      </div>
-      <div class="paper-info">
-        <div class="org">Tesla</div>
-        <div class="role">6D 位姿估计 · RL 抓取</div>
-        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
-        <p class="paper-desc">
-          做 6D 物体位姿估计，并用强化学习训练抓取策略，提升杂乱场景下 manipulation 的成功率。
-        </p>
-      </div>
+      <div class="paper-media"><div class="logo-box">T</div></div>
+      <div class="paper-info"><div class="org">Tesla</div></div>
     </article>
 
     <article class="paper">
-      <div class="paper-media">
-        <div class="logo-box">京</div>
-      </div>
-      <div class="paper-info">
-        <div class="org">京东 · 人形机器人</div>
-        <div class="role">运动控制</div>
-        <!-- 时间：<div class="when">2025.06 – 2025.09</div> -->
-        <p class="paper-desc">
-          参与人形机器人运动控制的实现与调优，围绕步态与平衡策略做工程落地。
-        </p>
-      </div>
+      <div class="paper-media"><div class="logo-box">京</div></div>
+      <div class="paper-info"><div class="org">京东 · 人形机器人</div></div>
     </article>
 
   </div>
